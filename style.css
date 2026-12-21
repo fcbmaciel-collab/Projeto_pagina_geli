@@ -74,6 +74,22 @@ body {
   box-shadow: 0 6px 24px rgba(236, 72, 153, 0.08);
 }
 
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--rosa-claro);
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.25);
+}
+
 .logo {
   font-family: "Playfair Display", serif;
   font-size: 1.7rem;
@@ -125,6 +141,16 @@ body {
 .destaque {
   text-align: center;
   padding: 56px 16px 12px;
+}
+
+.bem-vinda {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--rosa-forte);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
 }
 
 .titulo-gradient {
