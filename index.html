@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeliciadaGeli — Produtos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="topo">
+  <!-- Cabeçalho -->
+  <header class="cabecalho">
+    <h1 class="logo">Deliciada<span>Geli</span></h1>
+    <nav class="menu" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#topo" class="ativo">Início</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main>
+    <section class="destaque">
+      <h2>Monte seu kit aniversário</h2>
+      <p>Monte seu bolo do jeitinho que você sempre sonhou.</p>
+      <fieldset class="opcao-grupo opcao-pedido">
+        <legend>O que você deseja pedir?</legend>
+        <label><input type="radio" name="pedido" value="kit" checked /> Kit completo (Bolo + Docinhos)</label>
+        <label><input type="radio" name="pedido" value="bolo" /> Apenas o bolo</label>
+        <label><input type="radio" name="pedido" value="docinhos" /> Apenas os docinhos</label>
+      </fieldset>
+    </section>
+
+    <!-- Produto: Bolo no Acetato -->
+    <section id="produtos" class="produto-secao">
+      <article class="produto">
+        <div class="produto-foto">
+          <img src="img/bolo-acetato.jpeg?v=2" alt="Bolo no acetato decorado com bombons, topper Happy Birthday e laço dourado" />
+          <p class="produto-legenda">Bolo de massa amanteigada com recheio de brigadeiro e ninho</p>
+        </div>
+
+        <div class="produto-info">
+          <h3>Bolo no Acetato</h3>
+          <p class="produto-subtitulo">Monte seu bolo:</p>
+
+          <fieldset class="opcao-grupo" id="fs-massa">
+            <legend>Massas</legend>
+            <label><input type="radio" name="massa" value="Amanteigada" checked /> Amanteigada</label>
+            <label><input type="radio" name="massa" value="Chocolate" /> Chocolate</label>
+          </fieldset>
+
+          <fieldset class="opcao-grupo" id="fs-recheios">
+            <legend>Recheios <small>(escolha até duas opções)</small></legend>
+            <label><input type="checkbox" name="recheio" value="Ninho" /> Ninho</label>
+            <label><input type="checkbox" name="recheio" value="Chocolate" /> Chocolate</label>
+            <label><input type="checkbox" name="recheio" value="Maracujá" /> Maracujá</label>
+            <label><input type="checkbox" name="recheio" value="Coco" /> Coco</label>
+            <label><input type="checkbox" name="recheio" value="Ninho com abacaxi" /> Ninho com abacaxi</label>
+          </fieldset>
+
+          <fieldset class="opcao-grupo" id="fs-tamanhos">
+            <legend>Tamanhos</legend>
+            <label><input type="radio" name="tamanho" value="15 cm|130|13 a 15 fatias" data-preco="130" /> 15 cm — 13 a 15 fatias — R$ 130</label>
+            <label><input type="radio" name="tamanho" value="22 cm|180|30 a 35 fatias" data-preco="180" /> 22 cm — 30 a 35 fatias — R$ 180</label>
+            <label><input type="radio" name="tamanho" value="25 cm|210|35 a 40 fatias" data-preco="210" checked /> 25 cm — 35 a 40 fatias — R$ 210</label>
+          </fieldset>
+
+        </div>
+      </article>
+
+      <!-- Produto: Docinhos -->
+      <article class="produto">
+        <div class="produto-foto">
+          <img src="img/docinhos.jpeg" alt="Caixa de docinhos beijinho de coco e brigadeiro" />
+          <p class="produto-legenda">Beijinho de coco e brigadeiro</p>
+        </div>
+        <div class="produto-info">
+          <h3>Docinhos</h3>
+          <fieldset class="opcao-grupo" id="fs-qtd">
+            <legend>Quantidade</legend>
+            <label><input type="radio" name="qtd" value="50 un" data-preco="70" checked /> 50 unidades — R$ 70,00</label>
+            <label><input type="radio" name="qtd" value="100 un" data-preco="130" /> 100 unidades — R$ 130,00</label>
+          </fieldset>
+
+          <fieldset class="opcao-grupo" id="fs-sabores">
+            <legend>Sabores <small>(escolha até dois)</small></legend>
+            <label><input type="checkbox" name="sabor" value="Beijinho de Coco" /> Beijinho de Coco</label>
+            <label><input type="checkbox" name="sabor" value="Brigadeiro" /> Brigadeiro</label>
+            <label><input type="checkbox" name="sabor" value="Ninho" /> Ninho</label>
+            <label><input type="checkbox" name="sabor" value="Dois Amores" /> Dois Amores</label>
+          </fieldset>
+
+        </div>
+      </article>
+
+      <!-- Total do kit -->
+      <p class="produto-total total-kit">Total do kit: <span id="total">R$ 280,00</span></p>
+
+      <button class="btn-comprar" id="btn-docinhos">Peça pelo WhatsApp</button>
+    </section>
+    <!-- Sobre -->
+    <section id="sobre" class="sobre">
+      <h2>Sobre a DeliciadaGeli</h2>
+      <p>
+        A DeliciadaGeli são <strong>sobremesas e bolos artesanais no acetato</strong>, feitos com
+        carinho e ingredientes de qualidade. Você monta seu bolo do jeito que quiser:
+        escolha a massa, o recheio e o tamanho perfeito para a sua comemoração.
+      </p>
+      <p class="sobre-destaque">Tudo feito na hora, sob encomenda — do jeitinho que você gosta! 🎂</p>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="contato" class="rodape">
+    <p>&copy; 2026 DeliciadaGeli — Todos os direitos reservados.</p>
+    <p class="rodape-contato">
+      <a href="https://wa.me/5585985287690" target="_blank" rel="noopener">WhatsApp: (85) 98528-7690</a>
+      <span class="separador">•</span>
+      <a href="https://instagram.com/deliciasdageli_" target="_blank" rel="noopener">Instagram: @deliciasdageli_</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
