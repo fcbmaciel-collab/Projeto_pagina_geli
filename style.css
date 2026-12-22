@@ -246,6 +246,63 @@ body {
   color: var(--ameixa);
 }
 
+.produto-desc {
+  color: var(--texto);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.produto-nota {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--rosa-forte);
+  background: var(--rosa-suave);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+/* Seletor de quantidade (Bolos Vulcão) */
+.qtd-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.qtd-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rosa-claro);
+  background: var(--branco);
+  color: var(--rosa-forte);
+  font-family: "Poppins", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qtd-btn:hover {
+  background: var(--rosa-suave);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(236, 72, 153, 0.2);
+}
+
+.qtd-btn:active {
+  transform: scale(0.92);
+}
+
+.qtd-valor {
+  min-width: 40px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ameixa);
+}
+
 /* ===== Grupos de opções (chips) ===== */
 .opcao-grupo {
   border: 1.5px dashed var(--rosa-claro);

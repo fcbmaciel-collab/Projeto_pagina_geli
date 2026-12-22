@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeliciasdaGeli — Bolos Vulcão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="topo">
+  <!-- Cabeçalho -->
+  <header class="cabecalho">
+    <div class="marca">
+      <img class="logo-img" src="img/logo.png" alt="Logo DeliciasdaGeli — sobremesas artesanais" />
+      <h1 class="logo">Deliciasda<span>Geli</span></h1>
+    </div>
+    <nav class="menu" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#produtos">Aniversário</a></li>
+        <li><a href="vulcoes.html" class="ativo">Vulcões</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main>
+    <section class="destaque">
+      <h2 class="titulo-gradient">Bolos Vulcão 🌋</h2>
+      <p class="destaque-sub">Massa fofinha, cobertura generosa escorrendo — escolha o seu favorito</p>
+    </section>
+
+    <section id="produtos" class="produto-secao">
+
+      <article class="produto" data-nome="Vulcão Meio a Meio">
+        <div class="produto-foto">
+          <img src="img/vulcao1.jpeg" alt="Bolo vulcão meio a meio de ninho e chocolate com bombons" />
+          <p class="produto-legenda">Meio a meio: metade ninho, metade chocolate</p>
+        </div>
+        <div class="produto-info">
+          <h3>Vulcão Meio a Meio</h3>
+          <p class="produto-desc">Dois sabores em um só bolo: ninho e chocolate, decorado com bombons crocantes.</p>
+          <p class="produto-nota">Serve em média 12 fatias — R$ 75,00 cada</p>
+          <fieldset class="opcao-grupo">
+            <legend>Quantidade</legend>
+            <div class="qtd-selector">
+              <button type="button" class="qtd-btn" data-acao="minus" aria-label="Diminuir quantidade">−</button>
+              <span class="qtd-valor">0</span>
+              <button type="button" class="qtd-btn" data-acao="plus" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </fieldset>
+        </div>
+      </article>
+
+      <article class="produto" data-nome="Vulcão Listrado">
+        <div class="produto-foto">
+          <img src="img/vulcao2.jpeg" alt="Bolo vulcão listrado de ninho e chocolate com bombons" />
+          <p class="produto-legenda">Listrado ninho e chocolate com bombons mistos</p>
+        </div>
+        <div class="produto-info">
+          <h3>Vulcão Listrado</h3>
+          <p class="produto-desc">As listras clássicas de ninho com chocolate, finalizado com bombons de chocolate e ninho.</p>
+          <p class="produto-nota">Serve em média 12 fatias — R$ 75,00 cada</p>
+          <fieldset class="opcao-grupo">
+            <legend>Quantidade</legend>
+            <div class="qtd-selector">
+              <button type="button" class="qtd-btn" data-acao="minus" aria-label="Diminuir quantidade">−</button>
+              <span class="qtd-valor">0</span>
+              <button type="button" class="qtd-btn" data-acao="plus" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </fieldset>
+        </div>
+      </article>
+
+      <article class="produto" data-nome="Vulcão de Ninho com Coco">
+        <div class="produto-foto">
+          <img src="img/vulcao3.jpeg" alt="Bolo vulcão branco de ninho com coco ralado e açúcar de confeiteiro" />
+          <p class="produto-legenda">Ninho com coco ralado e toque de açúcar de confeiteiro</p>
+        </div>
+        <div class="produto-info">
+          <h3>Vulcão de Ninho com Coco</h3>
+          <p class="produto-desc">O queridinho: cobertura branca de ninho escorrendo, coco ralado e finalização delicada.</p>
+          <p class="produto-nota">Serve em média 12 fatias — R$ 75,00 cada</p>
+          <fieldset class="opcao-grupo">
+            <legend>Quantidade</legend>
+            <div class="qtd-selector">
+              <button type="button" class="qtd-btn" data-acao="minus" aria-label="Diminuir quantidade">−</button>
+              <span class="qtd-valor">0</span>
+              <button type="button" class="qtd-btn" data-acao="plus" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </fieldset>
+        </div>
+      </article>
+
+      <article class="produto" data-nome="Vulcão de Morango">
+        <div class="produto-foto">
+          <img src="img/vulcao4.jpeg" alt="Bolo vulcão de morango com chocolate e ninho" />
+          <p class="produto-legenda">Chocolate e ninho com morangos frescos</p>
+        </div>
+        <div class="produto-info">
+          <h3>Vulcão de Morango</h3>
+          <p class="produto-desc">A combinação perfeita: chocolate e ninho com morangos frescos por cima.</p>
+          <p class="produto-nota">Serve em média 12 fatias — R$ 75,00 cada</p>
+          <fieldset class="opcao-grupo">
+            <legend>Quantidade</legend>
+            <div class="qtd-selector">
+              <button type="button" class="qtd-btn" data-acao="minus" aria-label="Diminuir quantidade">−</button>
+              <span class="qtd-valor">0</span>
+              <button type="button" class="qtd-btn" data-acao="plus" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </fieldset>
+        </div>
+      </article>
+
+      <!-- Total do pedido -->
+      <p class="produto-total total-kit">Total do pedido: <span id="total-vulcoes">R$ 0,00</span></p>
+
+      <button class="btn-comprar" id="btn-total-vulcoes">💬 Peça pelo WhatsApp</button>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="contato" class="rodape">
+    <p>&copy; 2026 DeliciasdaGeli — Todos os direitos reservados.</p>
+    <p class="rodape-contato">
+      <a href="https://wa.me/5585985287690" target="_blank" rel="noopener">WhatsApp: (85) 98528-7690</a>
+      <span class="separador">•</span>
+      <a href="https://instagram.com/deliciasdageli_" target="_blank" rel="noopener">Instagram: @deliciasdageli_</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
