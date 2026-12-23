@@ -35,6 +35,48 @@ if (btnPedido) {
     sabores: document.getElementById("fs-sabores"),
   };
 
+  // ===== Brownie: venda mínima de 20 un, preço por unidade por faixa =====
+  // 20 a 29 un → R$ 6,00/un  |  30 un ou mais → R$ 5,60/un
+  const brownieQtdEl = document.getElementById("brownie-qtd");
+  const browniePrecoEl = document.getElementById("brownie-preco");
+  let brownieQtd = 0;
+
+  function precoUnitarioBrownie(qtd) {
+    if (qtd >= 30) return 5.6;
+    if (qtd >= 20) return 6;
+    return 0;
+  }
+
+  function subtotalBrownie() {
+    return brownieQtd * precoUnitarioBrownie(brownieQtd);
+  }
+
+  function atualizarBrownie() {
+    if (brownieQtdEl) brownieQtdEl.textContent = brownieQtd;
+    if (browniePrecoEl) {
+      browniePrecoEl.textContent =
+        brownieQtd > 0
+          ? `${brownieQtd} un × ${formatarBRL(precoUnitarioBrownie(brownieQtd))}/un = ${formatarBRL(subtotalBrownie())}`
+          : "20 a 29 un: R$ 6,00/un • 30 un ou mais: R$ 5,60/un";
+    }
+  }
+
+  document.getElementById("brownie-mais")?.addEventListener("click", () => {
+    brownieQtd = brownieQtd === 0 ? 20 : brownieQtd + 1;
+    atualizarBrownie();
+    atualizarTotal();
+  });
+
+  document.getElementById("brownie-menos")?.addEventListener("click", () => {
+    // Acima do mínimo, diminui de 1 em 1; com 20 un, volta a 0 (cancela)
+    if (brownieQtd > 20) brownieQtd -= 1;
+    else brownieQtd = 0;
+    atualizarBrownie();
+    atualizarTotal();
+  });
+
+  atualizarBrownie();
+
   function tipoPedido() {
     return document.querySelector('input[name="pedido"]:checked').value;
   }
@@ -53,6 +95,7 @@ if (btnPedido) {
     if (tipo === "kit") total = precoBolo() + precoDocinhos();
     else if (tipo === "bolo") total = precoBolo();
     else total = precoDocinhos();
+    total += subtotalBrownie();
     totalEl.textContent = formatarBRL(total);
   }
 
@@ -135,6 +178,15 @@ if (btnPedido) {
       );
     }
 
+    if (brownieQtd > 0) {
+      linhas.push(
+        "🍫 Brownie:",
+        `  • Quantidade: ${brownieQtd} un (${formatarBRL(precoUnitarioBrownie(brownieQtd))}/un)`,
+        `  • Subtotal: ${formatarBRL(subtotalBrownie())}`,
+        ""
+      );
+    }
+
     linhas.push(`Total: ${totalEl.textContent}`);
     abrirWhatsApp(linhas.join("\n"));
   });
@@ -203,6 +255,55 @@ if (totalVulcoesEl) {
 
   atualizarTotalVulcoes();
 }
+
+/* ============================================================
+   Carrossel de fotos (genérico): scroll-snap + setas + bolinhas
+   ============================================================ */
+
+document.querySelectorAll(".carrossel").forEach((carrossel) => {
+  const trilho = carrossel.querySelector(".carrossel-trilho");
+  const imagens = [...carrossel.querySelectorAll(".carrossel-trilho img")];
+  const pontosContainer = carrossel.querySelector(".carrossel-pontos");
+  if (!trilho || imagens.length === 0) return;
+
+  // Bolinhas indicadoras (uma por foto)
+  const pontos = imagens.map((_, i) => {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "carrossel-ponto" + (i === 0 ? " ativo" : "");
+    botao.setAttribute("aria-label", `Ir para a foto ${i + 1}`);
+    botao.addEventListener("click", () => {
+      trilho.scrollTo({ left: i * trilho.clientWidth, behavior: "smooth" });
+    });
+    pontosContainer?.appendChild(botao);
+    return botao;
+  });
+
+  function indiceAtual() {
+    return Math.round(trilho.scrollLeft / trilho.clientWidth);
+  }
+
+  function atualizarPontos() {
+    const i = indiceAtual();
+    pontos.forEach((p, idx) => p.classList.toggle("ativo", idx === i));
+  }
+
+  let timeout;
+  trilho.addEventListener("scroll", () => {
+    clearTimeout(timeout);
+    timeout = setTimeout(atualizarPontos, 80);
+  });
+
+  carrossel.querySelector(".carrossel-anterior")?.addEventListener("click", () => {
+    const i = Math.max(0, indiceAtual() - 1);
+    trilho.scrollTo({ left: i * trilho.clientWidth, behavior: "smooth" });
+  });
+
+  carrossel.querySelector(".carrossel-proxima")?.addEventListener("click", () => {
+    const i = Math.min(imagens.length - 1, indiceAtual() + 1);
+    trilho.scrollTo({ left: i * trilho.clientWidth, behavior: "smooth" });
+  });
+});
 
 /* ============================================================
    Menu de navegação (ambas as páginas): link ativo
