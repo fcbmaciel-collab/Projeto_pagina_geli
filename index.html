@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ec4899" />
+  <meta name="description" content="DeliciasdaGeli — bolos artesanais no acetato, docinhos e brownies sob encomenda. Monte seu kit aniversário e peça pelo WhatsApp." />
   <title>DeliciasdaGeli — Docinhos & Bolos Artesanais</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +48,7 @@
     <section id="produtos" class="produto-secao">
       <article class="produto">
         <div class="produto-foto">
-          <img src="img/bolo-acetato.jpeg?v=2" alt="Bolo no acetato decorado com bombons, topper Happy Birthday e laço dourado" />
+          <img src="img/bolo-acetato.jpeg?v=2" alt="Bolo no acetato decorado com bombons, topper Happy Birthday e laço dourado" loading="lazy" decoding="async" />
           <p class="produto-legenda">Bolo de massa amanteigada com recheio de brigadeiro e ninho</p>
         </div>
 
@@ -82,7 +84,7 @@
       <!-- Produto: Docinhos -->
       <article class="produto">
         <div class="produto-foto">
-          <img src="img/docinhos.jpeg" alt="Caixa de docinhos beijinho de coco e brigadeiro" />
+          <img src="img/docinhos.jpeg" alt="Caixa de docinhos beijinho de coco e brigadeiro" loading="lazy" decoding="async" />
           <p class="produto-legenda">Beijinho de coco e brigadeiro</p>
         </div>
         <div class="produto-info">
@@ -110,15 +112,15 @@
           <div class="carrossel" data-carrossel>
             <div class="carrossel-trilho">
               <figure class="carrossel-slide">
-                <img src="img/brownie1.jpeg" alt="Brownie de Chocolate" />
+                <img src="img/brownie1.jpeg" alt="Brownie de Chocolate" loading="lazy" decoding="async" />
                 <figcaption class="carrossel-legenda">Brownie de Chocolate</figcaption>
               </figure>
               <figure class="carrossel-slide">
-                <img src="img/brownie2.jpeg" alt="Brownie de Ninho" />
+                <img src="img/brownie2.jpeg" alt="Brownie de Ninho" loading="lazy" decoding="async" />
                 <figcaption class="carrossel-legenda">Brownie de Ninho</figcaption>
               </figure>
               <figure class="carrossel-slide">
-                <img src="img/brownie3.jpeg" alt="Brownie Chocolate com Ninho" />
+                <img src="img/brownie3.jpeg" alt="Brownie Chocolate com Ninho" loading="lazy" decoding="async" />
                 <figcaption class="carrossel-legenda">Brownie Chocolate com Ninho</figcaption>
               </figure>
             </div>
@@ -140,10 +142,11 @@
         </div>
       </article>
 
-      <!-- Total do kit -->
-      <p class="produto-total total-kit">Total do kit: <span id="total">R$ 280,00</span></p>
-
-      <button class="btn-comprar" id="btn-docinhos">💬 Peça pelo WhatsApp</button>
+      <!-- Total do kit + ação -->
+      <div class="acao-kit">
+        <p class="produto-total total-kit">Total do kit: <span id="total">R$ 280,00</span></p>
+        <button class="btn-comprar" id="btn-docinhos">💬 Peça pelo WhatsApp</button>
+      </div>
     </section>
     <!-- Sobre -->
     <section id="sobre" class="sobre">
@@ -166,6 +169,24 @@
       <a href="https://instagram.com/deliciasdageli_" target="_blank" rel="noopener">Instagram: @deliciasdageli_</a>
     </p>
   </footer>
+
+  <!-- Modal: confirmação do pedido antes de abrir o WhatsApp -->
+  <div class="modal-overlay" id="modal-pedido" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <h3 id="modal-titulo">Confira seu pedido</h3>
+      <pre class="modal-resumo" id="modal-resumo"></pre>
+      <label class="modal-campo">Seu nome
+        <input type="text" id="cliente-nome" placeholder="Como podemos te chamar?" autocomplete="name" />
+      </label>
+      <label class="modal-campo">Data da entrega ou retirada <small>(opcional)</small>
+        <input type="date" id="cliente-data" />
+      </label>
+      <div class="modal-acoes">
+        <button type="button" class="btn-voltar" id="btn-modal-voltar">← Voltar e editar</button>
+        <button type="button" class="btn-comprar" id="btn-modal-enviar">💬 Enviar no WhatsApp</button>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

@@ -623,3 +623,217 @@ body {
   margin: 0 10px;
   color: #a06b85;
 }
+
+/* ===== Total + ação do pedido ===== */
+.acao-kit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+/* ===== Modal de confirmação do pedido ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(74, 14, 43, 0.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--branco);
+  border-radius: var(--raio);
+  padding: 26px 24px;
+  box-shadow: 0 30px 80px rgba(74, 14, 43, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  background: var(--gradiente-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.modal-resumo {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--texto);
+  background: var(--rosa-suave);
+  border: 1.5px dashed var(--rosa-claro);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.modal-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ameixa);
+}
+
+.modal-campo small {
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.modal-campo input {
+  padding: 12px 14px;
+  border: 1.5px solid var(--rosa-claro);
+  border-radius: 12px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  color: var(--texto);
+  background: var(--branco);
+}
+
+.modal-campo input:focus-visible {
+  outline: 3px solid var(--rosa-suave);
+  border-color: var(--rosa);
+}
+
+.modal-acoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modal-acoes .btn-comprar {
+  flex: 1;
+}
+
+.btn-voltar {
+  padding: 14px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--rosa-claro);
+  background: var(--branco);
+  color: var(--rosa-forte);
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-voltar:hover {
+  background: var(--rosa-suave);
+  transform: translateY(-2px);
+}
+
+/* ===== Foco visível para navegação por teclado ===== */
+.btn-comprar:focus-visible,
+.btn-voltar:focus-visible,
+.qtd-btn:focus-visible,
+.carrossel-seta:focus-visible,
+.carrossel-ponto:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 3px;
+}
+
+/* ===== Ajustes para celular ===== */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 96px;
+  }
+
+  /* Menu horizontal deslizante em vez de quebrar em várias linhas */
+  .cabecalho {
+    padding: 10px 16px;
+  }
+
+  .menu {
+    width: 100%;
+  }
+
+  .menu ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+
+  .menu ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu a {
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+  }
+
+  /* Barra fixa com total + botão (sempre visível ao rolar) */
+  .acao-kit {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(236, 72, 153, 0.25);
+    box-shadow: 0 -8px 24px rgba(236, 72, 153, 0.14);
+  }
+
+  .acao-kit .total-kit {
+    margin: 0;
+    text-align: left;
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+
+  .acao-kit .total-kit span {
+    font-size: 1.1rem;
+  }
+
+  .acao-kit .btn-comprar {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 0.95rem;
+  }
+
+  .produto {
+    padding: 20px 16px;
+  }
+
+  .produto-info h3 {
+    font-size: 1.6rem;
+  }
+
+  .destaque {
+    padding: 40px 16px 8px;
+  }
+}

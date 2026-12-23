@@ -7,10 +7,11 @@ function formatarBRL(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
-// Abre o WhatsApp com uma mensagem pronta
+// Abre o WhatsApp com uma mensagem pronta (com fallback se o pop-up for bloqueado)
 function abrirWhatsApp(texto) {
   const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(texto)}`;
-  window.open(url, "_blank");
+  const janela = window.open(url, "_blank");
+  if (!janela) window.location.href = url;
 }
 
 /* ============================================================
@@ -171,7 +172,7 @@ if (btnPedido) {
         .map((c) => c.value);
 
       linhas.push(
-        "🎂 Bolo no acetato:",
+        "*🎂 Bolo no acetato:*",
         `  • Tamanho: ${tamanho} (${fatias})`,
         `  • Massa: ${massa}`,
         `  • Recheio(s): ${recheios.length ? recheios.join(" e ") : "a definir"}`,
@@ -186,7 +187,7 @@ if (btnPedido) {
         .map((c) => c.value);
 
       linhas.push(
-        "🍬 Docinhos:",
+        "*🍬 Docinhos:*",
         `  • Quantidade: ${qtd}`,
         `  • Sabor(es): ${sabores.length ? sabores.join(" e ") : "a definir"}`,
         ""
@@ -195,15 +196,61 @@ if (btnPedido) {
 
     if (brownieQtd > 0) {
       linhas.push(
-        "🍫 Brownie:",
+        "*🍫 Brownie:*",
         `  • Quantidade: ${brownieQtd} un (${formatarBRL(precoUnitarioBrownie(brownieQtd))}/un)`,
         `  • Subtotal: ${formatarBRL(subtotalBrownie())}`,
         ""
       );
     }
 
-    linhas.push(`Total: ${totalEl.textContent}`);
+    linhas.push(`*Total: ${totalEl.textContent}*`);
+
+    // Em vez de abrir o WhatsApp direto, mostra a confirmação antes
+    pedidoLinhas = linhas;
+    abrirModalPedido();
+  });
+
+  // ===== Modal de confirmação do pedido =====
+  const modalPedido = document.getElementById("modal-pedido");
+  const modalResumo = document.getElementById("modal-resumo");
+  const clienteNome = document.getElementById("cliente-nome");
+  const clienteData = document.getElementById("cliente-data");
+  let pedidoLinhas = [];
+
+  function abrirModalPedido() {
+    modalResumo.textContent = pedidoLinhas.join("\n");
+    // Lembra o nome do cliente de pedidos anteriores
+    clienteNome.value = localStorage.getItem("geli-nome") || "";
+    clienteData.min = new Date().toISOString().split("T")[0];
+    modalPedido.hidden = false;
+    clienteNome.focus();
+  }
+
+  function fecharModalPedido() {
+    modalPedido.hidden = true;
+  }
+
+  // Fecha clicando fora ou com Esc
+  modalPedido.addEventListener("click", (e) => {
+    if (e.target === modalPedido) fecharModalPedido();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modalPedido.hidden) fecharModalPedido();
+  });
+
+  document.getElementById("btn-modal-voltar").addEventListener("click", fecharModalPedido);
+
+  document.getElementById("btn-modal-enviar").addEventListener("click", () => {
+    const nome = clienteNome.value.trim();
+    const data = clienteData.value;
+    if (nome) localStorage.setItem("geli-nome", nome);
+
+    const linhas = [...pedidoLinhas];
+    if (nome) linhas.push(`👤 Nome: ${nome}`);
+    if (data) linhas.push(`📅 Data desejada: ${data.split("-").reverse().join("/")}`);
+
     abrirWhatsApp(linhas.join("\n"));
+    fecharModalPedido();
   });
 }
 
@@ -261,7 +308,7 @@ if (totalVulcoesEl) {
 
       linhas.push(
         "",
-        `Total: ${formatarBRL(qtdTotal * PRECO_VULCAO)}`,
+        `*Total: ${formatarBRL(qtdTotal * PRECO_VULCAO)}*`,
         "(cada bolo serve em média 12 fatias)"
       );
       abrirWhatsApp(linhas.join("\n"));
