@@ -25,7 +25,7 @@ if (btnPedido) {
   const checkboxesRecheio = document.querySelectorAll('input[name="recheio"]');
   const radiosQtd = document.querySelectorAll('input[name="qtd"]');
   const checkboxesSabor = document.querySelectorAll('input[name="sabor"]');
-  const radiosPedido = document.querySelectorAll('input[name="pedido"]');
+  const checkboxesProduto = document.querySelectorAll('input[name="produto"]');
 
   const fs = {
     massa: document.getElementById("fs-massa"),
@@ -77,8 +77,11 @@ if (btnPedido) {
 
   atualizarBrownie();
 
-  function tipoPedido() {
-    return document.querySelector('input[name="pedido"]:checked').value;
+  // Produtos escolhidos pelo cliente: 1, 2 ou os 3 (bolo, docinhos, brownie)
+  function produtosSelecionados() {
+    return [...checkboxesProduto]
+      .filter((c) => c.checked)
+      .map((c) => c.value);
   }
 
   function precoBolo() {
@@ -90,20 +93,19 @@ if (btnPedido) {
   }
 
   function atualizarTotal() {
-    const tipo = tipoPedido();
+    const sel = produtosSelecionados();
     let total = 0;
-    if (tipo === "kit") total = precoBolo() + precoDocinhos();
-    else if (tipo === "bolo") total = precoBolo();
-    else total = precoDocinhos();
+    if (sel.includes("bolo")) total += precoBolo();
+    if (sel.includes("docinhos")) total += precoDocinhos();
     total += subtotalBrownie();
     totalEl.textContent = formatarBRL(total);
   }
 
-  // Habilita/desativa as opções que não fazem parte do pedido
+  // Habilita/desativa os grupos de opções dos produtos não escolhidos
   function atualizarDisponibilidade() {
-    const tipo = tipoPedido();
-    fs.qtd.disabled = fs.sabores.disabled = tipo === "bolo";
-    fs.massa.disabled = fs.recheios.disabled = fs.tamanhos.disabled = tipo === "docinhos";
+    const sel = produtosSelecionados();
+    fs.qtd.disabled = fs.sabores.disabled = !sel.includes("docinhos");
+    fs.massa.disabled = fs.recheios.disabled = fs.tamanhos.disabled = !sel.includes("bolo");
   }
 
   // Limite de 2 recheios
@@ -134,7 +136,14 @@ if (btnPedido) {
     atualizarTotal();
   }
 
-  radiosPedido.forEach((rb) => rb.addEventListener("change", aoMudarPedido));
+  checkboxesProduto.forEach((cb) => cb.addEventListener("change", () => {
+    // Desmarcar o Brownie zera o contador dele
+    if (cb.value === "brownie" && !cb.checked) {
+      brownieQtd = 0;
+      atualizarBrownie();
+    }
+    aoMudarPedido();
+  }));
   radiosTamanho.forEach((rb) => rb.addEventListener("change", atualizarTotal));
   radiosQtd.forEach((rb) => rb.addEventListener("change", atualizarTotal));
 
@@ -143,10 +152,16 @@ if (btnPedido) {
 
   // Botão: abre o WhatsApp com o pedido do kit pronto
   btnPedido.addEventListener("click", () => {
-    const tipo = tipoPedido();
+    const sel = produtosSelecionados();
+
+    if (sel.length === 0 && brownieQtd === 0) {
+      alert("Escolha pelo menos um produto! 🎀");
+      return;
+    }
+
     const linhas = ["Olá, Geli! Quero fazer um pedido 💖", ""];
 
-    if (tipo !== "docinhos") {
+    if (sel.includes("bolo")) {
       const [tamanho, , fatias] = document
         .querySelector('input[name="tamanho"]:checked')
         .value.split("|");
@@ -164,7 +179,7 @@ if (btnPedido) {
       );
     }
 
-    if (tipo !== "bolo") {
+    if (sel.includes("docinhos")) {
       const qtd = document.querySelector('input[name="qtd"]:checked').value;
       const sabores = [...checkboxesSabor]
         .filter((c) => c.checked)

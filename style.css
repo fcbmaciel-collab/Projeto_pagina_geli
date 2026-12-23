@@ -176,6 +176,13 @@ body {
   text-align: center;
 }
 
+.opcao-pedido-dica {
+  margin: 2px 0 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
 /* ===== Produtos ===== */
 .produto-secao {
   padding: 40px 16px;
